@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rubel - A to Z Cyber Security Master Handbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000;color:#00ff99;font-family:'Share Tech Mono',monospace;}
+header{padding:20px;text-align:center;border-bottom:2px solid #00ff99;}
+h1{font-family:'Orbitron',sans-serif;}
+section{padding:20px;border-bottom:1px solid #002b1f;}
+h2{color:#00ffaa;border-left:4px solid #00ff99;padding-left:10px;}
+h3{color:#00cc88;}
+.warning{color:red;text-align:center;padding:10px;border-bottom:1px solid red;}
+footer{text-align:center;padding:15px;background:#111;border-top:2px solid #00ff99;}
+</style>
+</head>
+<body><header>
+<h1>⚠ RUBEL AHMED - ULTIMATE A TO Z SECURITY HANDBOOK ⚠</h1>
+</header><div class="warning">
+Strictly Educational | CTF Practice | Bug Bounty | Never Test Without Permission
+</div><section>
+<h2>Phase 0: Security Mindset (Beginner Level)</h2>
+<ul>
+<li>HTTP/HTTPS কিভাবে কাজ করে</li>
+<li>Client vs Server architecture</li>
+<li>Authentication vs Authorization</li>
+<li>Session & Cookies</li>
+<li>How databases interact with backend</li>
+</ul>
+<p><b>Goal:</b> System কিভাবে কাজ করে সেটা গভীরভাবে বুঝা।</p>
+</section><section>
+<h2>OWASP Top 10 (Core Foundation)</h2><h3>1. Broken Access Control</h3>
+<p>Role validation ভুল হলে unauthorized resource access সম্ভব হয়।</p>
+<p><b>Learn:</b> Access matrix design, RBAC model, ID reference protection.</p><h3>2. Cryptographic Failures</h3>
+<p>Weak hashing, plaintext storage, insecure transport.</p>
+<p><b>Learn:</b> Hashing algorithms, TLS concept, key management lifecycle.</p><h3>3. Injection (SQL, OS, LDAP, NoSQL)</h3>
+<p>User input validation না করলে backend query manipulate হতে পারে।</p>
+<p><b>Learn:</b> Parameterized queries, ORM security model.</p><h3>4. Insecure Design</h3>
+<p>Threat modeling না করলে architecture level flaw থাকে।</p><h3>5. Security Misconfiguration</h3>
+<p>Debug mode, exposed admin panel, open ports.</p><h3>6. Vulnerable Components</h3>
+<p>Outdated framework/library risk তৈরি করে।</p><h3>7. Authentication Failures</h3>
+<p>Weak password policy, brute-force protection না থাকা।</p><h3>8. Integrity Failures</h3>
+<p>Unsigned updates, insecure CI/CD pipeline.</p><h3>9. Logging & Monitoring Failure</h3>
+<p>Attack detect না হওয়া।</p><h3>10. SSRF</h3>
+<p>Server কে internal resource request করানো।</p>
+</section><section>
+<h2>Extended Web Vulnerabilities (Intermediate Level)</h2><h3>Cross-Site Scripting (XSS)</h3>
+<p>Stored, Reflected, DOM-based.</p>
+<p><b>Focus:</b> Output encoding concept & CSP defense.</p><h3>CSRF</h3>
+<p>State-changing request protection না থাকলে exploitation সম্ভব।</p><h3>File Upload Issues</h3>
+<p>Improper validation = remote code risk.</p><h3>Open Redirect</h3><h3>Clickjacking</h3><h3>CORS Misconfiguration</h3><h3>Business Logic Flaw</h3><h3>Race Condition</h3><h3>Deserialization Issues</h3><h3>Prototype Pollution</h3><h3>GraphQL Misconfiguration</h3><h3>JWT Misconfiguration</h3><h3>API Rate Limit Bypass (Conceptual Understanding)</h3></section><section>
+<h2>Advanced Level Vulnerabilities</h2><h3>Privilege Escalation</h3>
+<p>Horizontal vs Vertical escalation theory.</p><h3>Authentication Bypass Logic</h3><h3>OAuth Flow Misconfiguration</h3><h3>SAML Misconfiguration</h3><h3>Cloud Misconfiguration (AWS, Azure, GCP)</h3>
+<p>Public storage buckets, exposed keys.</p><h3>Container Security Issues</h3><h3>Kubernetes Misconfiguration</h3><h3>SSRF to Internal Pivot (Theory Only)</h3><h3>Chained Vulnerabilities</h3>
+<p>Multiple low severity flaw combine করে high impact তৈরি করা।</p></section><section>
+<h2>APT-Level Understanding (Defensive & Research Perspective)</h2>
+<ul>
+<li>Attack Surface Mapping</li>
+<li>Threat Modeling</li>
+<li>Kill Chain Concept</li>
+<li>Lateral Movement Theory</li>
+<li>Persistence Techniques (Defensive Study)</li>
+<li>Defense Evasion Concepts</li>
+<li>Zero-Day Research Methodology (Responsible Disclosure)</li>
+</ul>
+<p><b>Important:</b> এগুলো শুধুমাত্র বোঝার জন্য — কখনোই অনুমতি ছাড়া প্রয়োগ করা যাবে না।</p>
+</section><section>
+<h2>Professional Pentesting Workflow</h2>
+<ol>
+<li>Scope Analysis</li>
+<li>Recon (Passive & Active - Legal Only)</li>
+<li>Vulnerability Identification</li>
+<li>Risk Assessment</li>
+<li>Impact Analysis</li>
+<li>Reporting with Remediation Advice</li>
+</ol>
+</section><section>
+<h2>Continuous Skill Growth Roadmap</h2>
+<ul>
+<li>Practice Labs (HTB, THM)</li>
+<li>CTF Regular Practice</li>
+<li>Read CVE Reports</li>
+<li>Study Real Bug Bounty Writeups</li>
+<li>Build Secure Applications</li>
+</ul>
+</section><footer>
+Sword Of Rubel Ahmed | Team BD Cyber Ninja | Educational Purpose Only
+</footer></body>
+</html>

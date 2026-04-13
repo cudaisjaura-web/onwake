@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rubel Ahmed Hacker Lab - Responsive</title>
+<style>
+    /* Reset & Base */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: "Courier New", monospace; background:#0a0a0a; color:#00ff00; line-height:1.6; }
+
+    /* Header */
+    header { background:#111; padding:15px; text-align:center; color:#ff00ff; font-size:1.8em; font-weight:bold; position:fixed; width:100%; top:0; z-index:100; }
+
+    /* Navigation */
+    nav { background:#111; color:#00ffff; width:250px; height:100vh; position:fixed; top:60px; left:0; overflow-y:auto; padding:20px; transition:all 0.3s; }
+    nav h2 { color:#ff6600; margin-bottom:10px; }
+    nav a { display:block; margin:5px 0; color:#00ffff; text-decoration:none; }
+    nav a:hover { text-decoration:underline; }
+
+    /* Main content */
+    main { margin-left:270px; padding:80px 20px 20px 20px; }
+
+    /* Sections */
+    section { margin-bottom:50px; }
+    h1,h2,h3 { color:#ff3300; margin-bottom:10px; }
+    pre { background:#111; padding:10px; border-left:3px solid #ff00ff; overflow-x:auto; color:#00ffff; margin:10px 0; }
+    .payload { background:#111; border-left:3px solid #ff6600; padding:5px 10px; margin:10px 0; color:#00ffcc; }
+    .note { background:#111; border-left:3px solid #00ffff; padding:5px 10px; margin:10px 0; }
+    a.lab { color:#ff9900; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        nav { position:fixed; width:200px; left:-200px; top:60px; z-index:100; height:calc(100vh - 60px); }
+        nav.show { left:0; }
+        main { margin-left:0; padding-top:100px; }
+        .menu-toggle { display:block; position:fixed; top:15px; left:15px; background:#111; color:#00ff00; border:none; padding:10px; cursor:pointer; z-index:101; }
+    }
+    .menu-toggle { display:none; }
+</style>
+</head>
+<body>
+
+<header>
+Rubel Ahmed Hacker Lab
+<button class="menu-toggle" onclick="toggleMenu()">☰</button>
+</header>
+
+<nav id="sidebar">
+<h2>Navigation</h2>
+<a href="#phase0">Phase 0: Security Mindset</a>
+<a href="#owasp">OWASP Top 10</a>
+<a href="#extended">Extended Web Vulnerabilities</a>
+<a href="#advanced">Advanced Vulnerabilities</a>
+<a href="#network">Network Pentesting</a>
+<a href="#apt">APT-Level Knowledge</a>
+<a href="#workflow">Professional Workflow</a>
+<a href="#labs">Free Labs & Practice</a>
+<a href="#notes">Notes & Checklist</a>
+</nav>
+
+<main>
+<section id="phase0">
+<h1>Phase 0: Security Mindset</h1>
+<h2>HTTP / HTTPS</h2>
+<p>Client-server architecture ও request-response flow বোঝা। HTTPS TLS encryption ব্যবহার করে data secure করে।</p>
+<pre>
+GET /login HTTP/1.1
+Host: example.com
+Cookie: session=abc123
+
+HTTP/1.1 200 OK
+</pre>
+
+<h2>Authentication vs Authorization</h2>
+<p>Authentication = তুমি কে, Authorization = তুমি কী করতে পারো।</p>
+<pre>
+// Vulnerable Example
+if(userLoggedIn){
+    showAdminPanel();
+} // role check নেই!
+</pre>
+<div class="note">Always validate role server-side!</div>
+
+<h2>Sessions & Cookies</h2>
+<p>Session hijacking ও CSRF থেকে বাঁচতে HttpOnly, Secure, SameSite flags ব্যবহার করো।</p>
+<pre>
+Set-Cookie: session=xyz; HttpOnly; Secure; SameSite=Strict
+</pre>
+
+<h2>Database Interaction</h2>
+<p>Input validate না করলে SQL Injection এর সুযোগ থাকে।</p>
+<pre>
+// Unsafe
+"SELECT * FROM users WHERE id=" + user_input
+// Safe
+"SELECT * FROM users WHERE id=?" (Parameterized query)
+</pre>
+</section>
+
+<section id="owasp">
+<h1>OWASP Top 10 Vulnerabilities</h1>
+
+<h2>1. Broken Access Control</h2>
+<p>Unauthorized resource access হলে attack হয়।</p>
+<h3>Attack Method</h3>
+<pre>
+User ID 101 → 102 change → Access another profile
+</pre>
+<div class="payload">
+Payload: ?user_id=102
+</div>
+<h3>Lab</h3>
+<a class="lab" href="https://portswigger.net/web-security/access-control" target="_blank">PortSwigger AC Lab</a>
+<h3>Defense</h3>
+<ul>
+<li>Server-side role validation</li>
+<li>Object-level access control</li>
+<li>Use access matrix / RBAC</li>
+</ul>
+
+<h2>2. Cryptographic Failures</h2>
+<p>Weak hashing, plaintext storage, insecure transport risk।</p>
+<h3>Attack Method</h3>
+<pre>
+MD5 or SHA1 passwords → Rainbow table attack
+</pre>
+<div class="payload">Payload: password cracking attempts</div>
+<h3>Lab</h3>
+<a class="lab" href="https://portswigger.net/web-security/cryptography" target="_blank">PortSwigger Crypto Lab</a>
+<h3>Defense</h3>
+<ul>
+<li>Use bcrypt / argon2</li>
+<li>TLS / HTTPS transport</li>
+<li>Key rotation & proper storage</li>
+</ul>
+
+<h2>3. Injection (SQL, OS, NoSQL)</h2>
+<p>Input validate না করলে attacker query manipulate করতে পারে।</p>
+<h3>Attack Method</h3>
+<pre>
+' OR '1'='1
+</pre>
+<div class="payload">Lab Safe SQLi Example</div>
+<h3>Lab</h3>
+<a class="lab" href="https://portswigger.net/web-security/sql-injection" target="_blank">PortSwigger SQLi Lab</a>
+<h3>Defense</h3>
+<ul>
+<li>Parameterized queries</li>
+<li>ORM security model</li>
+<li>Input validation & whitelist</li>
+</ul>
+</section>
+
+<!-- Other sections similar as before, structured same way -->
+
+<section id="labs">
+<h1>Free Labs & Practice</h1>
+<ul>
+<li><a class="lab" href="https://www.hackthebox.eu/" target="_blank">Hack The Box (HTB)</a></li>
+<li><a class="lab" href="https://tryhackme.com/" target="_blank">TryHackMe (THM)</a></li>
+<li><a class="lab" href="https://portswigger.net/web-security" target="_blank">PortSwigger Web Security Academy</a></li>
+<li><a class="lab" href="https://www.vulnhub.com/" target="_blank">VulnHub Labs</a></li>
+<li><a class="lab" href="https://owasp.org/www-project-vulnerable-web-applications-directory/" target="_blank">OWASP Vulnerable Web Apps</a></li>
+</ul>
+</section>
+
+<script>
+function toggleMenu(){
+    document.getElementById('sidebar').classList.toggle('show');
+}
+</script>
+</body>
+</html>
